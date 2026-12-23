@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; background: #f5f7fa; color: #1c2430; }
+h1, a { color: #00695c; }
+ul, form { background: #fff; border: 1px solid #d5dde5; border-radius: 8px; padding: 1rem 2rem; }
+button { background: #00695c; color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; cursor: pointer; }
+.message { font-weight: 600; }
+.gallery { display: flex; flex-wrap: wrap; gap: .5rem; }
+.gallery img { width: 10rem; height: 10rem; object-fit: cover; border-radius: 8px; }
+.status { display: inline-block; padding: .3rem .8rem; border-radius: 999px; font-weight: 600; }
+.status.ok { background: #d7f5dd; color: #14602a; }
+.status.fail { background: #fde0e0; color: #9b1c1c; }

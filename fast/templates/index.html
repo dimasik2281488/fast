@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastAPI CRUD</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>FastAPI CRUD</h1>
+  <p class="status {{ 'ok' if redis_ok else 'fail' }}">
+    {{ "Redis подключён" if redis_ok else "Redis недоступен" }}
+  </p>
+  <p><a href="/docs">Проверить CRUD-роуты в Swagger</a></p>
+  <p><a href="/users/0">Страница пользователя</a></p>
+
+  <p>Посещений: <b>{{ visits if visits is not none else "нет данных" }}</b></p>
+
+  <h2>Items</h2>
+  <ul>
+    {% for item in items %}
+      <li><b>{{ loop.index0 }}. {{ item.name }}</b>: {{ item.description }}</li>
+    {% else %}
+      <li>Пока пусто. Добавьте запись через Swagger.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Загрузка картинки</h2>
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".png,.jpg,.jpeg" required>
+    <button type="submit">Загрузить</button>
+  </form>
+  {% if message %}<p class="message">{{ message }}</p>{% endif %}
+
+  <div class="gallery">
+    {% for f in files %}<img src="/static/uploads/{{ f }}" alt="{{ f }}">{% endfor %}
+  </div>
+</body>
+</html>
